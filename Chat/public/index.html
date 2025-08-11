@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ChatGPT Clone</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+        #messages { border: 1px solid #ccc; padding: 10px; height: 400px; overflow-y: auto; }
+        input { width: 80%; padding: 10px; }
+        button { padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>ChatGPT Clone</h1>
+    <div id="messages"></div>
+    <input id="messageInput" type="text" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const msg = input.value;
+            input.value = '';
+            document.getElementById('messages').innerHTML += `<div><b>You:</b> ${msg}</div>`;
+            
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: msg })
+            });
+            const data = await res.json();
+            const reply = data.choices?.[0]?.message?.content || 'No response';
+            document.getElementById('messages').innerHTML += `<div><b>Bot:</b> ${reply}</div>`;
+        }
+    </script>
+</body>
+</html>
